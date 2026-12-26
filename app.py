@@ -62,6 +62,17 @@ Weiter unten: die Kernfragen, vier weitere **🔬 Experimente**, **🚧 Wo die A
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-viele-stapel-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Stellen Sie sich vor, Container kommen nacheinander an, jeder mit einer Abholnummer, und werden erst geholt, wenn alle da sind. Von einem Stapel ist nur der oberste erreichbar, und umgesetzt wird nichts. Deshalb darf ein Container nur auf einen mit größerer Nummer. Wie viele Stapel braucht man dann? So viele, wie die längste Auswahl von Containern mit steigenden Nummern in der Ankunftsreihenfolge lang ist (die längste wachsende Teilfolge). Die Demo mischt Reihenfolgen zufällig, zeigt, welche Stapelzahlen wie oft vorkommen, und vergleicht sie mit einer bekannten Faustregel. Sie zeigt auch, was sich ändert, wenn die Abholnummern nicht gemischt sind, sondern sich nach Terminen richten, die kurz nach der Ankunft liegen. Das Modell ist ausgedacht und keine gemessene Ankunft.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wie-viele-stapel-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So legt man die Stapel und so zählt man die Folgen", expanded=True):
     st.markdown(
         """
@@ -280,6 +291,27 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-viele-stapel-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine Ankunftsfolge der Abholränge, bei gleichverteilter Ankunft jede Reihenfolge gleich wahrscheinlich; gesucht ist, wie sich die kleinste Zahl Stapel ohne Umsetzen verteilt und wie gut die Näherung mit der Wurzel aus der Containerzahl sie beschreibt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Container, Ränge 1 bis n, Rang 1 wird zuerst geholt |
+| $\pi$ | Ankunftsfolge der Ränge |
+| $L_n$ | kleinste Zahl fallender Stapel, gleich der Länge der längsten wachsenden Teilfolge von $\pi$ |
+| $\lambda$, $\lambda_1$ | Zerlegung von $n$ in Zeilenlängen (Form eines Young-Tableaus), $\lambda_1$ ist die erste Zeile |
+| $f^\lambda$, $h(c)$ | Zahl der Standard-Young-Tableaus der Form $\lambda$; $h(c)$ ist die Hakenlänge der Zelle $c$ |
+| $u_k(n)$ | Zahl der Reihenfolgen von $n$ Containern, die höchstens $k$ Stapel brauchen |
+| $I_j$ | modifizierte Besselfunktion erster Art |
+| $F_2$ | Tracy-Widom-Verteilungsfunktion, die Grenzverteilung der passend verschobenen und gestreckten Stapelzahl |
+| $D$ | mittlere Verweilzeit im Modell mit Verweilzeit, gemessen in Ankunftsabständen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wie-viele-stapel-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** *Gegeben:* eine Folge $\pi = (\pi_1, \dots, \pi_n)$ der Abholränge $1, \dots, n$ in Ankunftsreihenfolge (alle verschieden), bei Modell U alle $n!$ Folgen gleich wahrscheinlich. *Gesucht:* die Verteilung der
