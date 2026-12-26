@@ -27,8 +27,8 @@ TW_MITTEL = -1.771086807411        # Mittel der Tracy-Widom-Verteilung F2 (Baik/
 TW_VARIANZ = 0.8131947928329       # Varianz von F2 (Quellen: 0,8132; eigene Rechnung: 0,81323)
 TW_STREUUNG = math.sqrt(TW_VARIANZ)    # 0,9018
 TW_SCHIEFE = 0.2241                # Schiefe von F2 (eigene Rechnung: 0,2241)
-FAKTOR_ALDOUS_DIACONIS = 1.711     # Vorfaktor so bei Aldous/Diaconis 1999 (nach Quellenbericht, nicht im Original geprüft); die beiden anderen Quellen nennen 1,7711
-FAKTOR_BDJ = 1.7711                # Vorfaktor bei Baik/Deift/Johansson und Bornemann (verbindlich)
+FAKTOR_ALDOUS_DIACONIS = 1.711     # Vorfaktor so bei Aldous/Diaconis 1999, S. 417; die beiden anderen Quellen nennen 1,7711
+FAKTOR_BDJ = 1.7711                # Vorfaktor bei Baik/Deift/Johansson und Bornemann (mit diesem rechnet die Demo)
 
 COLOR_STAPEL = "#4c78a8"
 COLOR_LIS = "#d9822b"
@@ -67,7 +67,7 @@ def _hand_seed() -> int:
 HANDFOLGE_SEED = _hand_seed()
 
 PRESETS = {
-    "Skat-Blatt n = 52 (Voreinstellung)": _preset(),
+    "52 Karten (Voreinstellung)": _preset(),
     "Handfolge n = 6": _preset(n1=6, seed=HANDFOLGE_SEED, n2=6),
     "Handbeispiel n = 5, alle 120": _preset(n1=5, n2=5, t=2000, n3=5, n4=5, n5=10),
     "Bucht n = 100": _preset(n1=100, n2=100, t=1000, n3=100, n4=100, n5=100, q=95.0),
@@ -75,7 +75,7 @@ PRESETS = {
     "Verweilzeit D = 10, n = 100": _preset(nv=100, dv=10),
 }
 PRESET_HELP = {
-    "Skat-Blatt n = 52 (Voreinstellung)": "So viele Container wie ein Skat-Blatt Karten hat (n = 52, Modell, kein Betrieb): eine Mischung legen, die exakte Verteilung der Stapelzahl und die Formel 2√n daneben.",
+    "52 Karten (Voreinstellung)": "So viele Container, wie ein Spiel mit 52 Karten hat (n = 52, Modell, kein Betrieb):eine Mischung legen, die exakte Verteilung der Stapelzahl und die Formel 2√n daneben.",
     "Handfolge n = 6": "Die Handfolge 1 3 6 2 5 4 (ein Zufalls-Seed erzeugt sie): drei Stapel, Stapel [1], [3, 2], [6, 5, 4]. Zum Nachzählen von Hand.",
     "Handbeispiel n = 5, alle 120": "n = 5: alle 120 Folgen aufgezählt, 1, 41, 61, 16 und 1 Folgen mit 1 bis 5 Stapeln; Aufzählung und Plancherel-Summe geben dieselben Zahlen.",
     "Bucht n = 100": "100 Container in einer Bucht: die Verteilung der Stapelzahl exakt, die Simulation daneben und wie viele Stapel für 95 % der Folgen reichen.",

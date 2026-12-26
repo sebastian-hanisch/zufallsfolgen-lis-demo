@@ -3,7 +3,7 @@
 Zähleinheiten: **Folgen** (exakte Zahlen: alle n! Folgen gleich wahrscheinlich, ohne Gleichstände) und **Zufallsfolgen** (Simulation: Zufalls-Seeds und Zahl der Mischungen in
 `data/zfl_sim.json`, Werkzeug `tools/zfl_make_sim.py`). Plattform (Lehre 2026-11-15): Ganzzahlen und Brüche exakt; Gleitkommazahlen (Mittel, Streuung, Prozente) auf die genannten
 Stellen gerundet verglichen; die Simulationszahlen stehen als Häufigkeiten in der Datei und werden von test_daten.py bitgleich neu gerechnet (n = 20 schnell, der Rest langsam).
-Messungen, die nicht im Test stehen: Rechenzeit, Seitenlänge, Gegenprobe gegen die Tabelle der Skat-Mischungen (die Tabelle steht nicht im Repo)."""
+Messungen, die nicht im Test stehen: Rechenzeit, Seitenlänge, Gegenprobe gegen die Tabelle der 52-Karten-Mischungen (die Tabelle steht nicht im Repo)."""
 
 import math
 import re
@@ -112,6 +112,16 @@ def test_b6_rest_zur_korrektur_und_nach_abzug_von_einhalb():
 def test_b6_rest_aus_der_vorgerechneten_simulation_liegt_bei_0_4_bis_0_6():
     for z in ev.grosse_n_zeilen():
         assert 0.4 < z["rest"] < 0.6, z["n"]
+
+
+def test_b6_entwicklung_nach_bornemann_trifft_die_exakten_mittel():
+    mu1, mu2 = 0.0658323878703, 0.2612227462522          # Bornemann, arXiv 2301.02022, Tabelle 1
+    abw = {}
+    for n in range(5, 151):
+        naeherung = 2 * math.sqrt(n) + 0.5 + C.TW_MITTEL * n ** (1 / 6) + mu1 * n ** (-1 / 6) + mu2 * n ** (-0.5)
+        abw[n] = abs(E.kennzahlen_eingefroren(n)[0] - naeherung)
+    assert max(abw.values()) < 0.032
+    assert max(a for n, a in abw.items() if n >= 20) < 0.01
 
 
 # --- B7: verschiedene Werte beim Vorfaktor -------------------------------------------------------------------------------------------------------------------

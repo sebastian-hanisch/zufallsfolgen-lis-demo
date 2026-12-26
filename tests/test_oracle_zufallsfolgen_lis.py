@@ -6,7 +6,7 @@
 (c) Simulation (SplitMix64) gegen das exakte Mittel und die exakte Streuung: Zufalls-Seeds fest, vier Standardfehler.
 (d) Tracy-Widom: eigene Fredholm-Rechnung (scipy) gegen die eingefrorene Kurve und gegen die Konstanten der Quellen.
 (e) Markow-Schranke für den abgeschnittenen Rest der Tabelle.
-Die Gegenprobe gegen die Tabelle der Skat-Mischungen von Aldous/Diaconis steht nicht im Repo (Weitergabe-Vermerk der Quelle)."""
+Die Gegenprobe gegen die Tabelle der 52-Karten-Mischungen von Aldous/Diaconis steht nicht im Repo."""
 
 import importlib.util
 import math

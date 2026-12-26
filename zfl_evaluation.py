@@ -189,7 +189,7 @@ def rest_exponent(n_klein: int = 20, n_gross: int = 150) -> float:
 
 
 def quellenvergleich(n: int = 52) -> dict:
-    """Die verschiedenen Vorfaktoren: n-Wert mit 1,711 (Aldous/Diaconis, nach Quellenbericht), mit 1,7711 (Baik/Deift/Johansson, Bornemann) und exakt."""
+    """Die verschiedenen Vorfaktoren: n-Wert mit 1,711 (Aldous/Diaconis, S. 417), mit 1,7711 (Baik/Deift/Johansson, Bornemann) und exakt."""
     return {"n": n, "faktor_ad": tw_naeherung(n, C.FAKTOR_ALDOUS_DIACONIS), "faktor_bdj": tw_naeherung(n, C.FAKTOR_BDJ), "exakt": E.kennzahlen_eingefroren(n)[0]}
 
 

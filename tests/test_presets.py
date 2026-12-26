@@ -66,8 +66,8 @@ def test_preset_wirkung_je_preset_die_erwartete_kernaussage():
     assert round(100 * ev.naeherung(naeherung["n3"]).luecke_relativ, 1) == 19.5
     verweil = C.PRESETS["Verweilzeit D = 10, n = 100"]
     assert ev.verweilzeit(verweil["nv"], verweil["dv"], 95.0).verhaeltnis > 2.0
-    skat = C.PRESETS["Skat-Blatt n = 52 (Voreinstellung)"]
-    assert ev.planung(skat["n5"], skat["q"]).m == 14
+    karten = C.PRESETS["52 Karten (Voreinstellung)"]
+    assert ev.planung(karten["n5"], karten["q"]).m == 14
 
 
 def test_hand_seed_ist_der_kleinste_passende_zufalls_seed():

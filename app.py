@@ -186,9 +186,9 @@ qv = ev.quellenvergleich(52)
 ex = ev.rest_exponent()
 st.warning(
     f"**Die Korrektur schließt die Lücke zum größten Teil, aber nicht ganz:** bei n = 100 sinkt die Lücke von {ev.de(ev.naeherung(100).luecke, 2)} auf {ev.de(ev.naeherung(100).rest, 2)} Stapel. Der Rest zur Korrektur ist dort {ev.de_vz(ev.naeherung(100).rest, 2)} Stapel und fällt nur langsam (n = 20: {ev.de_vz(ev.naeherung(20).rest, 2)}, n = 150: {ev.de_vz(ev.naeherung(150).rest, 2)}). "
-    f"Ein halber Stapel passt zur Ganzzahligkeit (die Stapelzahl ist eine ganze Zahl, die Näherung gilt für eine stetige Größe; als Ursache eine Deutung, nicht gemessen und nicht bewiesen); nach Abzug von ½ bleiben {ev.de_vz(ev.naeherung(20).rest_halb, 3)} (n = 20) und "
-    f"{ev.de_vz(ev.naeherung(150).rest_halb, 3)} (n = 150), ein Abfall etwa wie n^(−{ev.de(ex, 2)}) (nur aus zwei Punkten gerechnet, kein Beweis). "
-    f"**Die Quellen nennen verschiedene Werte für den Vorfaktor:** Aldous und Diaconis 1,711 (nach Quellenbericht, nicht im Original geprüft), Baik/Deift/Johansson und Bornemann 1,7711 (verbindlich). Bei n = 52 gibt das {ev.de(qv['faktor_ad'], 2)} gegen {ev.de(qv['faktor_bdj'], 2)}; exakt sind {ev.de(qv['exakt'], 2)}."
+    f"Ein halber Stapel steht so in Bornemanns Entwicklung des Mittels (arXiv 2301.02022, Satz 7.1; bewiesen nur unter drei Annahmen, die dort offen sind); nach Abzug von ½ bleiben {ev.de_vz(ev.naeherung(20).rest_halb, 3)} (n = 20) und "
+    f"{ev.de_vz(ev.naeherung(150).rest_halb, 3)} (n = 150), ein Abfall etwa wie n^(−{ev.de(ex, 2)}) (nur aus zwei Punkten gerechnet, kein Beweis; nach Bornemann wird er für große n langsamer, wie n^(−1/6)). "
+    f"**Die Quellen nennen verschiedene Werte für den Vorfaktor:** Aldous und Diaconis (S. 417) 1,711, Baik/Deift/Johansson und Bornemann 1,7711, mit dem die Demo rechnet. Bei n = 52 gibt das {ev.de(qv['faktor_ad'], 2)} gegen {ev.de(qv['faktor_bdj'], 2)}; exakt sind {ev.de(qv['exakt'], 2)}."
 )
 
 st.markdown("---")
@@ -309,13 +309,13 @@ $$P(L_n = k) = \frac{1}{n!} \sum_{\lambda \vdash n,\ \lambda_1 = k} \left(f^\lam
 
 Dabei ist $h(c)$ die Hakenlänge der Zelle $c$. Die Summe über alle Formen ist live bis $n = 30$ gerechnet.
 
-**Verteilung, Gessel-Rekursion** (nach Gedächtnis, nicht gelesen; hier nur als Werkzeug und gegen Aufzählung und Plancherel-Summe bestätigt):
+**Verteilung, Gessel-Rekursion** (Toeplitz-Determinante nach Baik/Deift/Johansson, Gl. (1.12), dort Gessel zugeschrieben):
 
 $$u_k(n) = (n!)^2 \,[x^{2n}] \det\left[ I_{|i-j|}(2x) \right]_{i,j=1}^{k}$$
 
-Die Determinante wird über eine Rekursion in exakten Brüchen gebildet; die Tabelle bis $n = 150$ ist vorgerechnet.
+Die Determinante wird über eine Rekursion in exakten Brüchen gebildet (diskrete Painlevé-II-Gleichung, Van Assche, arXiv math/0512358, Abschnitt 3.1); die Tabelle bis $n = 150$ ist vorgerechnet.
 
-**Näherung und Grenzverteilung** (Baik/Deift/Johansson 1999, Satz 1.1 und sein Folgesatz, nach Quellenbericht):
+**Näherung und Grenzverteilung** (Baik/Deift/Johansson, Sätze 1.1 und 1.2):
 
 $$\frac{L_n - 2\sqrt{n}}{n^{1/6}} \longrightarrow F_2 \ \text{in Verteilung}, \qquad \mathbb{E}[L_n] \approx 2\sqrt{n} - 1{,}7711\, n^{1/6}$$
 
@@ -329,8 +329,8 @@ $$P(L_n \ge k) \le \binom{n}{k} \frac{1}{k!}$$
 
 **Was fehlt.** Das ist die Zählung im Modell, keine Herleitung der Sätze; Beweise der Grenzverteilung und der Gessel-Formel stehen nicht in dieser Demo.
 
-**Literatur** (nur wie gelesen, Stufen nach dem Quellenbericht): Aldous und Diaconis 1999 (Lemma 1, Mittelwertformel; nach dem Quellenbericht im Wortlaut); Baik, Deift und Johansson 1999 (Satz 1.1 und sein Folgesatz; nach dem Quellenbericht im Wortlaut, Beweise nicht gelesen);
-Bornemann, arXiv 2301.02022 (Konstanten; Auszug). **Nicht gelesen:** Hammersley 1972, Logan und Shepp 1977, Vershik und Kerov 1977, Ulam 1961, Gessel 1990.
+**Literatur** (gelesen sind die genannten Stellen, die Beweise sind nicht nachvollzogen): D. Aldous und P. Diaconis, Bulletin of the AMS 36 (1999), 413–432 (Lemma 1, Abschnitt 2, S. 417, Tabelle 1);
+J. Baik, P. Deift und K. Johansson, arXiv math/9810105 (Sätze 1.1 und 1.2, Gl. (1.11) und (1.12)); F. Bornemann, arXiv 2301.02022 (Satz 7.1, Tabelle 1); W. Van Assche, arXiv math/0512358 (Abschnitt 3.1).
         """
     )
 

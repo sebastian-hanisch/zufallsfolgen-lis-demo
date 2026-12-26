@@ -1,13 +1,13 @@
 """Werkzeug: exakte Verteilung der Stapelzahl L (= LIS) für n = 1 bis 150 nach der Gessel-Formel, in exakten Brüchen, als eingefrorene Tabelle `data/zfl_exakt.json`.
 
-Gessel (1990, nach Gedächtnis, nicht gelesen): Die Zahl u_k(n) der Folgen der Länge n mit L <= k ist (n!)² mal der Koeffizient von x^(2n) in der Determinante
+Nach Gessel (hier nach Baik/Deift/Johansson, arXiv math/9810105, Gl. (1.11)/(1.12)): Die Zahl u_k(n) der Folgen der Länge n mit L <= k ist (n!)² mal der Koeffizient von x^(2n) in der Determinante
 D_k(x) = det[I_{|i-j|}(2x)] mit i, j = 1..k (I_j die modifizierte Besselfunktion). Die Determinante wird nicht ausmultipliziert, sondern über die Rekursion
-der Verblunsky-Koeffizienten gebildet (ebenfalls nicht aus einer Quelle gelesen):
+der Verblunsky-Koeffizienten gebildet (diskrete Painlevé-II-Gleichung, Van Assche, arXiv math/0512358, Abschnitt 3.1, Gl. (3.3) und (3.9) mit λ = 2x; α_k hier ist das dortige α_(k-1) mit dem Vorzeichen (-1)^(k+1)):
     α_0 = 1, α_1 = I_1/I_0, D_0 = 1, D_1 = I_0, R_0 = I_0,
     R_k = R_{k-1} (1 - α_k²),  D_{k+1} = D_k R_k,  α_{k+1} = (k/x) α_k / (1 - α_k²) - α_{k-1},
 alles als Potenzreihen in x mit Brüchen als Koeffizienten (`fractions`). Die Rekursion gilt in diesem Repo nur, soweit die Tests sie bestätigen: ganzzahlig gleich der
-Aufzählung (n <= 9) und der Plancherel-Summe (n <= 40 und n = 52); für n von 53 bis 150 gibt es keinen zweiten exakten Weg, dort stützt nur die Markow-Schranke
-für den abgeschnittenen Rest.
+Aufzählung (n <= 9) und der Plancherel-Summe (n <= 30); für größere n prüfen die Tests gegen keinen zweiten Rechenweg, dort stützt die Markow-Schranke
+den abgeschnittenen Rest.
 
 Aufruf (Python des Test-venv, aus dem Repo-Ordner):
     tools/zfl_make_exakt.py                 schreibt data/zfl_exakt.json (n <= 150, k <= 50; rund 25 bis 60 Sekunden)

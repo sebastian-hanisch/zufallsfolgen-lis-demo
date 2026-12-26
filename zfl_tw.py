@@ -1,4 +1,4 @@
-"""Tracy-Widom-Verteilung F₂ (GUE), die Grenzverteilung von (L_n - 2√n) / n^(1/6) (Baik, Deift, Johansson 1999, Satz 1.1; nach Quellenbericht).
+"""Tracy-Widom-Verteilung F₂ (GUE), die Grenzverteilung von (L_n - 2√n) / n^(1/6) (Baik, Deift, Johansson 1999, Satz 1.1).
 
 Die Kurve ist vorgerechnet (`tools/zfl_make_tw.py`: Fredholm-Determinante des Airy-Kerns) und steht in data/zfl_tw.json; die App braucht nur numpy.
 Vergleichsmaß ist der Kolmogorov-Abstand **nur an den ganzen Stapelzahlen k**: max über k von |P(L ≤ k) − F₂((k + c − 2√n) / n^(1/6))| (c eine Verschiebung)."""
